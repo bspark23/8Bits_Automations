@@ -4,7 +4,7 @@ import { useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
-import { ArrowRight, ChevronDown, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
+import { ArrowRight, Mail, MapPin, Menu, Phone, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { useAppSelector } from '@/store/hooks';
 import SocialIcon from '@/components/ui/social-icon';
@@ -64,16 +64,16 @@ export default function PublicLayout({
 
   const navItemClass = (active: boolean) =>
     cn(
-      'relative py-1 text-[13px] font-bold tracking-[0.01em] text-ink transition-colors',
+      'relative py-1 text-[14px] font-bold tracking-[0.01em] text-ink transition-colors',
       'after:absolute after:-bottom-1 after:left-0 after:h-[2px] after:bg-brand after:transition-all after:duration-200',
       active ? 'after:w-full' : 'after:w-0 hover:after:w-full',
     );
 
   return (
     <>
-      <header className='sticky top-0 z-50 px-3 pt-3 md:px-4 md:pt-4'>
+      <header className='sticky top-0 z-50 px-3 pt-2.5 md:px-5 md:pt-3'>
         <div className='mx-auto overflow-hidden rounded-2xl border border-black/[0.06] bg-white/92 backdrop-blur-xl'>
-          <div className='flex h-[66px] items-center justify-between gap-6 px-4 md:h-[76px] md:px-6'>
+          <div className='flex h-[64px] items-center justify-between gap-5 px-4 md:h-[72px] md:px-6'>
             <Link
               href='/'
               className='flex min-w-max items-center'
@@ -85,7 +85,7 @@ export default function PublicLayout({
                 width={1070}
                 height={649}
                 priority
-                className='h-11 w-auto md:h-[52px]'
+                className='h-10 w-auto md:h-11'
               />
             </Link>
 
@@ -93,19 +93,16 @@ export default function PublicLayout({
               {navLinks.map((link) =>
                 Array.isArray(link.dropdown) && link.dropdown.length > 0 ? (
                   <div key={link.label} className='group relative'>
-                    <div className='flex items-center gap-1'>
-                      <Link href={link.href} className={navItemClass(isActiveLink(link.href))}>
-                        {link.label}
-                      </Link>
-                      <ChevronDown className='h-3.5 w-3.5 text-ink/50 transition-transform group-hover:rotate-180' />
-                    </div>
+                    <Link href={link.href} className={navItemClass(isActiveLink(link.href))}>
+                      {link.label}
+                    </Link>
                     <div className='invisible absolute left-1/2 top-full z-50 w-64 -translate-x-1/2 pt-5 opacity-0 transition-all duration-150 group-hover:visible group-hover:opacity-100 group-focus-within:visible group-focus-within:opacity-100'>
                       <div className='overflow-hidden rounded-2xl border border-hairline bg-white'>
                         {link.dropdown.map((item) => (
                           <Link
                             key={item.href}
                             href={item.href}
-                            className='block border-b border-hairline px-5 py-3 text-[12px] font-semibold text-ink/75 transition-colors last:border-b-0 hover:bg-surface hover:text-brand-dark'
+                            className='block border-b border-hairline px-5 py-3 text-[13px] font-semibold text-ink/75 transition-colors last:border-b-0 hover:bg-surface hover:text-brand-dark'
                           >
                             {item.label}
                           </Link>
@@ -125,12 +122,12 @@ export default function PublicLayout({
               )}
             </nav>
 
-            <div className='flex items-center gap-2'>
+            <div className='flex items-center gap-3'>
               {actionLinks.slice(0, 1).map((link) => (
                 <a
                   key={link.label}
                   href={link.href}
-                  className='hidden items-center gap-2.5 rounded-full bg-ink px-5 py-3 text-[13px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-black lg:inline-flex'
+                  className='hidden items-center gap-2 rounded-full bg-ink px-5 py-3 text-[13px] font-bold text-white transition-all hover:-translate-y-0.5 hover:bg-black lg:inline-flex'
                   target={link.target}
                   rel={link.target === '_blank' ? 'noreferrer' : undefined}
                 >
@@ -203,7 +200,7 @@ export default function PublicLayout({
       {children}
 
       <footer className='bg-ink-deep text-white/60'>
-        <div className='mx-auto w-[min(1180px,calc(100%-48px))]'>
+        <div className='mx-auto w-[min(1180px,calc(100%-48px))] 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]'>
           <div className='grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]'>
             <div>
               <Link
