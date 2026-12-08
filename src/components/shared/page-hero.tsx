@@ -27,7 +27,7 @@ export default function PageHero({
         >
           8
         </span>
-        <div className='relative z-10 mx-auto w-[min(1180px,calc(100%-48px))]'>
+        <div className='relative z-10 mx-auto w-[min(1180px,calc(100%-48px))] 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]'>
           {overline ? (
             <span className='hero-rise mb-6 flex items-center gap-2.5 text-[11px] font-extrabold uppercase tracking-[0.19em]'>
               <i className='h-[2px] w-7 bg-brand' />

@@ -11,7 +11,8 @@ import Reveal from '@/components/site/reveal';
 import { buttonStyles, getServiceEntries } from '@/lib/site-content';
 import { cn } from '@/lib/utils';
 
-const shell = 'mx-auto w-[min(1180px,calc(100%-48px))]';
+const shell =
+  'mx-auto w-[min(1180px,calc(100%-48px))] 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]';
 const eyebrow =
   'mb-4 block text-[11px] font-extrabold uppercase tracking-[0.2em] text-brand-dark';
 const heading =

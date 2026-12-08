@@ -17,7 +17,8 @@ import Reveal from '@/components/site/reveal';
 import { buttonStyles, PLACEHOLDER_IMAGE, sectionNumber } from '@/lib/site-content';
 import { cn } from '@/lib/utils';
 
-const shell = 'mx-auto w-[min(1180px,calc(100%-48px))]';
+const shell =
+  'mx-auto w-[min(1180px,calc(100%-48px))] 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]';
 const inputClass =
   'w-full border-0 border-b border-[#cbd2ca] bg-transparent py-3.5 text-[13px] text-ink outline-none transition-colors placeholder:text-ink/35 focus:border-brand';
 
@@ -99,7 +100,7 @@ export default function BlogDetailsPage({ post }: { post: Post }) {
               alt={post.featuredMedia?.alt || post.title}
               fill
               priority
-              sizes='(min-width: 1180px) 1180px, 100vw'
+              sizes='(min-width: 1920px) 1480px, (min-width: 1536px) 1320px, (min-width: 1180px) 1180px, 100vw'
               className='object-cover'
             />
           </div>

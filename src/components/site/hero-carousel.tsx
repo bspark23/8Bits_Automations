@@ -10,7 +10,8 @@ import { ActionLink } from '@/components/site/action-link';
 import { buttonStyles } from '@/lib/site-content';
 import { cn } from '@/lib/utils';
 
-const shell = 'mx-auto w-[min(1180px,calc(100%-48px))]';
+const shell =
+  'mx-auto w-[min(1180px,calc(100%-48px))] 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]';
 
 export interface HeroSlide {
   title: string;
@@ -62,7 +63,7 @@ export default function HeroCarousel({
   return (
     <section className='px-3 pt-3 md:px-4 md:pt-4'>
       <div
-        className='relative min-h-[640px] overflow-hidden rounded-[28px] bg-[#111] text-white md:rounded-[36px] lg:h-[min(770px,calc(100vh-116px))] lg:min-h-[600px]'
+        className='relative min-h-[640px] overflow-hidden rounded-[28px] bg-[#111] text-white md:rounded-[36px] lg:h-[min(770px,calc(100vh-116px))] lg:min-h-[600px] 2xl:h-[min(830px,calc(100vh-110px))]'
         onMouseEnter={() => setPaused(true)}
         onMouseLeave={() => setPaused(false)}
         aria-roledescription='carousel'
@@ -89,7 +90,7 @@ export default function HeroCarousel({
           </motion.div>
         </AnimatePresence>
 
-        <div className='relative z-10 mx-auto flex min-h-[640px] w-[min(1180px,calc(100%-48px))] flex-col justify-center pb-36 pt-20 lg:min-h-0 lg:pb-24'>
+        <div className='relative z-10 mx-auto flex min-h-[640px] w-[min(1180px,calc(100%-48px))] flex-col justify-center pb-36 pt-20 lg:min-h-0 lg:pb-24 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]'>
           <motion.div
             key={`content-${index}`}
             className='max-w-[800px]'
