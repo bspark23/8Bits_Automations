@@ -2,6 +2,18 @@ import type { Section, SiteContent } from '@/models/content';
 
 export const PLACEHOLDER_IMAGE = '/images/placeholder.jpg';
 
+const SERVICE_IMAGES: Record<string, string> = {
+  'smart-home': '/images/services/smart-home.png',
+  surveillance: '/images/services/surveillance.png',
+  'access-control': '/images/services/access-control.png',
+  solar: '/images/services/solar.png',
+  networking: '/images/services/networking.png',
+};
+
+export function serviceImage(slug: string, fallback?: string) {
+  return SERVICE_IMAGES[slug] ?? fallback ?? PLACEHOLDER_IMAGE;
+}
+
 export interface ServiceEntry {
   slug: string;
   section: Section;

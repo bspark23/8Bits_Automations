@@ -11,11 +11,11 @@ import ServiceIcon from '@/components/site/service-icon';
 import { ActionLink } from '@/components/site/action-link';
 import Reveal from '@/components/site/reveal';
 import {
-  PLACEHOLDER_IMAGE,
   buttonStyles,
   findService,
   getServiceEntries,
   sectionNumber,
+  serviceImage,
 } from '@/lib/site-content';
 import { cn } from '@/lib/utils';
 
@@ -70,7 +70,7 @@ export default function ServiceDetailsPage({
         <div className={cn(shell, 'grid items-center gap-12 lg:grid-cols-[0.8fr_1.3fr] lg:gap-24')}>
           <Reveal className='relative h-[360px] overflow-hidden rounded-3xl bg-ink md:h-[450px]'>
             <Image
-              src={section.image || PLACEHOLDER_IMAGE}
+              src={serviceImage(slug, section.image)}
               alt={section.title}
               fill
               sizes='(min-width: 1024px) 40vw, 100vw'
@@ -153,28 +153,38 @@ export default function ServiceDetailsPage({
                 <Link
                   key={relatedSlug}
                   href={`/services/${relatedSlug}`}
-                  className='group flex min-h-[280px] flex-col bg-white p-7 transition-colors hover:bg-ink hover:text-white'
+                  className='group relative flex min-h-[300px] flex-col overflow-hidden p-7 text-white'
                 >
-                  <span className='mb-7 grid h-12 w-12 place-items-center rounded-full bg-surface text-brand-dark transition-colors group-hover:bg-brand group-hover:text-white'>
-                    <ServiceIcon
-                      slug={relatedSlug}
-                      className='h-6 w-6'
-                      title={relatedSection.title}
-                    />
-                  </span>
-                  <span className='text-[10px] tracking-[0.18em] text-ink/40 group-hover:text-white/40'>
-                    {sectionNumber(index)}
-                  </span>
-                  <h3 className='mb-3 mt-3 font-heading text-[21px] font-semibold leading-[1.25]'>
-                    {relatedSection.title}
-                  </h3>
-                  <p className='mb-5 text-[13px] leading-[1.7] text-muted-foreground transition-colors group-hover:text-white/60'>
-                    {relatedSection.subtitle}
-                  </p>
-                  <b className='mt-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-brand-dark group-hover:text-brand'>
-                    Discover solution
-                    <ArrowRight className='h-4 w-4' />
-                  </b>
+                  <Image
+                    src={serviceImage(relatedSlug, relatedSection.image)}
+                    alt={relatedSection.title}
+                    fill
+                    sizes='(min-width: 768px) 33vw, 100vw'
+                    className='object-cover transition-transform duration-700 group-hover:scale-105'
+                  />
+                  <div className='absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,10,0.18)_0%,rgba(7,11,10,0.58)_55%,rgba(7,11,10,0.92)_100%)]' />
+                  <div className='relative flex flex-1 flex-col'>
+                    <span className='mb-7 grid h-12 w-12 place-items-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors group-hover:bg-brand'>
+                      <ServiceIcon
+                        slug={relatedSlug}
+                        className='h-6 w-6'
+                        title={relatedSection.title}
+                      />
+                    </span>
+                    <span className='text-[10px] tracking-[0.18em] text-white/50'>
+                      {sectionNumber(index)}
+                    </span>
+                    <h3 className='mb-3 mt-3 font-heading text-[21px] font-semibold leading-[1.25]'>
+                      {relatedSection.title}
+                    </h3>
+                    <p className='mb-5 text-[13px] leading-[1.7] text-white/70'>
+                      {relatedSection.subtitle}
+                    </p>
+                    <b className='mt-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-brand'>
+                      Discover solution
+                      <ArrowRight className='h-4 w-4 transition-transform group-hover:translate-x-0.5' />
+                    </b>
+                  </div>
                 </Link>
               ))}
             </Reveal>

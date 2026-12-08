@@ -1,6 +1,7 @@
 'use client';
 
 import { ArrowRight } from 'lucide-react';
+import Image from 'next/image';
 
 import { useAppSelector } from '@/store/hooks';
 import PageHero from '@/components/shared/page-hero';
@@ -8,6 +9,12 @@ import { ActionLink } from '@/components/site/action-link';
 import Reveal from '@/components/site/reveal';
 import { buttonStyles, sectionNumber } from '@/lib/site-content';
 import { cn } from '@/lib/utils';
+
+const VALUE_IMAGES = [
+  '/images/services/about-one-partner.png',
+  '/images/services/about-designed-for-people.png',
+  '/images/services/about-built-for-nigeria.png',
+];
 
 const shell =
   'mx-auto w-[min(1180px,calc(100%-48px))] 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]';
@@ -97,15 +104,25 @@ export default function AboutPage() {
               {values.items.map((value, index) => (
                 <div
                   key={`${value.title}-${index}`}
-                  className='border-b border-white/10 p-8 md:border-b-0 md:border-r md:last:border-r-0 lg:p-10'
+                  className='group relative overflow-hidden border-b border-white/10 md:border-b-0 md:border-r md:last:border-r-0'
                 >
-                  <b className='text-[11px] font-extrabold tracking-[0.16em] text-brand'>
-                    {sectionNumber(index)}
-                  </b>
-                  <h3 className='mb-4 mt-8 font-heading text-[22px] font-semibold'>
-                    {value.title}
-                  </h3>
-                  <p className='text-[13px] leading-[1.8] text-white/55'>{value.body}</p>
+                  <Image
+                    src={VALUE_IMAGES[index % VALUE_IMAGES.length]}
+                    alt={value.title}
+                    fill
+                    sizes='(min-width: 768px) 33vw, 100vw'
+                    className='object-cover transition-transform duration-700 group-hover:scale-105'
+                  />
+                  <div className='absolute inset-0 bg-[linear-gradient(180deg,rgba(7,11,10,0.5)_0%,rgba(7,11,10,0.92)_100%)]' />
+                  <div className='relative p-8 lg:p-10'>
+                    <b className='text-[11px] font-extrabold tracking-[0.16em] text-brand'>
+                      {sectionNumber(index)}
+                    </b>
+                    <h3 className='mb-4 mt-8 font-heading text-[22px] font-semibold'>
+                      {value.title}
+                    </h3>
+                    <p className='text-[13px] leading-[1.8] text-white/60'>{value.body}</p>
+                  </div>
                 </div>
               ))}
             </Reveal>

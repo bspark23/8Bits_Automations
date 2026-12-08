@@ -1,6 +1,7 @@
 'use client';
 
 import Link from 'next/link';
+import Image from 'next/image';
 import { ArrowRight } from 'lucide-react';
 
 import { useAppSelector } from '@/store/hooks';
@@ -12,6 +13,7 @@ import {
   buttonStyles,
   getServiceEntries,
   sectionNumber,
+  serviceImage,
 } from '@/lib/site-content';
 import { cn } from '@/lib/utils';
 
@@ -57,23 +59,31 @@ export default function ServicesPage() {
               <Link
                 key={slug}
                 href={`/services/${slug}`}
-                className='group grid grid-cols-[64px_1fr] items-center gap-5 border-b border-hairline px-5 py-8 transition-colors duration-200 hover:bg-surface sm:grid-cols-[80px_50px_1fr] sm:px-8'
+                className='group relative grid grid-cols-[64px_1fr] items-center gap-5 overflow-hidden border-b border-hairline px-5 py-10 text-white sm:grid-cols-[80px_50px_1fr] sm:px-8'
               >
-                <span className='grid h-[58px] w-[58px] place-items-center rounded-full bg-brand-soft text-brand-dark transition-colors group-hover:bg-brand group-hover:text-white sm:h-[66px] sm:w-[66px]'>
+                <Image
+                  src={serviceImage(slug, section.image)}
+                  alt={section.title}
+                  fill
+                  sizes='(min-width: 1024px) 1180px, 100vw'
+                  className='object-cover transition-transform duration-700 group-hover:scale-105'
+                />
+                <div className='absolute inset-0 bg-[linear-gradient(90deg,rgba(7,11,10,0.9)_0%,rgba(7,11,10,0.6)_55%,rgba(7,11,10,0.25)_100%)]' />
+                <span className='relative grid h-[58px] w-[58px] place-items-center rounded-full bg-white/10 text-white backdrop-blur-sm transition-colors group-hover:bg-brand sm:h-[66px] sm:w-[66px]'>
                   <ServiceIcon
                     slug={slug}
                     className='h-7 w-7'
                     title={section.title}
                   />
                 </span>
-                <span className='hidden text-[11px] tracking-[0.14em] text-muted-foreground sm:block'>
+                <span className='relative hidden text-[11px] tracking-[0.14em] text-white/50 sm:block'>
                   {sectionNumber(index)}
                 </span>
-                <div className='min-w-0'>
-                  <h2 className='mb-2 font-heading text-[22px] font-semibold text-ink sm:text-[27px]'>
+                <div className='relative min-w-0'>
+                  <h2 className='mb-2 font-heading text-[22px] font-semibold sm:text-[27px]'>
                     {section.title}
                   </h2>
-                  <p className='max-w-[750px] text-[13px] leading-[1.7] text-muted-foreground'>
+                  <p className='max-w-[750px] text-[13px] leading-[1.7] text-white/70'>
                     {section.subtitle}
                   </p>
                 </div>
