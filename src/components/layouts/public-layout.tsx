@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname } from 'next/navigation';
@@ -32,6 +32,16 @@ export default function PublicLayout({
   const pathname = usePathname();
   const { systemSettings } = useAppSelector((state) => state.content.content);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    handleScroll();
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const {
     headerLinks = [],
@@ -71,9 +81,18 @@ export default function PublicLayout({
 
   return (
     <>
-      <header className='sticky top-0 z-50 px-3 pt-2.5 md:px-5 md:pt-3'>
-        <div className='mx-auto overflow-hidden rounded-2xl border border-black/[0.06] bg-white/92 backdrop-blur-xl'>
-          <div className='flex h-[64px] items-center justify-between gap-5 px-4 md:h-[72px] md:px-6'>
+      <header className={cn(
+        'sticky top-0 z-50 transition-[padding] duration-300',
+        isScrolled ? 'px-4 pt-3 md:px-8 md:pt-4 lg:px-20' : 'px-3 pt-3 md:px-4 md:pt-4'
+      )}>
+        <div className={cn(
+          'border border-black/[0.06] bg-white/92 backdrop-blur-xl transition-all duration-300',
+          isScrolled && !isMobileMenuOpen ? 'rounded-full' : 'rounded-2xl'
+        )}>
+          <div className={cn(
+            'flex items-center justify-between gap-5 px-4 transition-all duration-300 md:px-6',
+            isScrolled ? 'h-14 md:h-16' : 'h-[64px] md:h-[72px]'
+          )}>
             <Link
               href='/'
               className='flex min-w-max items-center'
@@ -85,7 +104,10 @@ export default function PublicLayout({
                 width={1070}
                 height={649}
                 priority
-                className='h-10 w-auto md:h-11'
+                className={cn(
+                  'w-auto transition-all duration-300',
+                  isScrolled ? 'h-9 md:h-10' : 'h-10 md:h-11'
+                )}
               />
             </Link>
 
@@ -148,7 +170,7 @@ export default function PublicLayout({
           </div>
 
           {isMobileMenuOpen && (
-            <div className='border-t border-hairline bg-white px-4 pb-6 pt-2 lg:hidden'>
+            <div className='rounded-b-2xl border-t border-hairline bg-white px-4 pb-6 pt-2 lg:hidden'>
               <nav className='flex flex-col' aria-label='Mobile navigation'>
                 {navLinks.map((link) => (
                   <div key={link.label} className='border-b border-hairline py-1'>
