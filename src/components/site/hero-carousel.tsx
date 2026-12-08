@@ -175,11 +175,17 @@ export default function HeroCarousel({
                     onClick={() => go(dotIndex)}
                     aria-label={`Show slide ${dotIndex + 1}`}
                     aria-current={dotIndex === index}
-                    className={cn(
-                      'h-[4px] rounded-full transition-all duration-300',
-                      dotIndex === index ? 'w-9 bg-brand' : 'w-5 bg-white/30 hover:bg-white/60',
-                    )}
-                  />
+                    className='group/dot flex h-10 cursor-pointer items-center px-0.5'
+                  >
+                    <span
+                      className={cn(
+                        'block h-[4px] rounded-full transition-all duration-300',
+                        dotIndex === index
+                          ? 'w-9 bg-brand'
+                          : 'w-5 bg-white/30 group-hover/dot:bg-white/70',
+                      )}
+                    />
+                  </button>
                 ))}
                 <span className='ml-3 text-[11px] font-bold tabular-nums tracking-[0.14em] text-white/50'>
                   {String(index + 1).padStart(2, '0')} / {String(count).padStart(2, '0')}

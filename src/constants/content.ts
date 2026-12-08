@@ -9,7 +9,8 @@ export const WEBSITE_DOMAIN = '8bitsautomations.com';
 export const THEME_COLOR = '#F25C19';
 
 const MEDIA = {
-  hero: 'https://images.unsplash.com/photo-1518780664697-55e3ad937233?auto=format&fit=crop&w=2000&q=80',
+  hero: '/images/hero-smart-living.png',
+  connected: '/images/hero-connected-spaces.png',
   story:
     'https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1600&q=80',
   smartHome:
@@ -72,7 +73,7 @@ export const SITE_CONTENT: SiteContent = {
           subtitle: 'Connected spaces',
           title: 'Connected|from day one.',
           body: 'Structured cabling, enterprise Wi-Fi and Starlink alignment that keep every room and every device online.',
-          image: MEDIA.networking,
+          image: MEDIA.connected,
           buttons: [
             { title: 'Explore networking', href: '/services/networking' },
             { title: 'Plan your project', href: '/contact' },
