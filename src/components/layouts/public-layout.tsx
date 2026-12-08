@@ -206,13 +206,17 @@ export default function PublicLayout({
         <div className='mx-auto w-[min(1180px,calc(100%-48px))]'>
           <div className='grid gap-12 py-16 md:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1.4fr]'>
             <div>
-              <Link href='/' aria-label='8Bits Automations home'>
+              <Link
+                href='/'
+                aria-label='8Bits Automations home'
+                className='inline-flex rounded-xl bg-white px-3 py-2'
+              >
                 <Image
-                  src='/images/8Bits_Automations_Logo_White.svg'
+                  src='/images/8Bits_Automations_Logo_Restored.svg'
                   alt={systemSettings?.siteName || '8Bits Automations'}
-                  width={600}
-                  height={240}
-                  className='h-14 w-auto'
+                  width={1070}
+                  height={649}
+                  className='h-11 w-auto md:h-12'
                 />
               </Link>
               <p className='mt-6 max-w-[340px] text-xs leading-7'>

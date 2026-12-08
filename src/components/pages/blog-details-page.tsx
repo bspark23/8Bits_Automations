@@ -80,13 +80,13 @@ export default function BlogDetailsPage({ post }: { post: Post }) {
   return (
     <main>
       <PageHero
-        overline={post.category?.name || 'Insight'}
+        overline={post.category?.name || 'Article'}
         title={post.title}
         description={post.excerpt}
         actions={
           <ActionLink href='/blog' className={buttonStyles.ghost}>
             <ArrowLeft className='h-4 w-4' />
-            Back to insights
+            Back to blog
           </ActionLink>
         }
       />
@@ -223,7 +223,7 @@ export default function BlogDetailsPage({ post }: { post: Post }) {
           <div className={shell}>
             <div className='mb-8 flex flex-wrap items-end justify-between gap-4'>
               <h2 className='font-heading text-[28px] font-semibold tracking-[-0.03em] text-ink'>
-                Related insights
+                Related posts
               </h2>
               <Link
                 href='/blog'
@@ -245,7 +245,7 @@ export default function BlogDetailsPage({ post }: { post: Post }) {
                       {sectionNumber(index)}
                     </span>
                     <small className='mt-8 text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
-                      {item.category?.name ?? 'Insight'}
+                      {item.category?.name ?? 'Article'}
                     </small>
                     <h3 className='my-3 font-heading text-[21px] font-semibold leading-[1.25] text-ink'>
                       {item.title}
@@ -254,7 +254,7 @@ export default function BlogDetailsPage({ post }: { post: Post }) {
                       {item.excerpt}
                     </p>
                     <b className='mt-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-brand-dark'>
-                      Read insight
+                      Read article
                       <ArrowRight className='h-4 w-4' />
                     </b>
                   </Link>

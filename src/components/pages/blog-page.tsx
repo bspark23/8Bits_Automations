@@ -62,7 +62,7 @@ export default function BlogPage() {
           {!isLoading && posts.length === 0 ? (
             <div className='flex min-h-[320px] flex-col items-center justify-center rounded-3xl border border-hairline bg-white px-6 text-center'>
               <h2 className='font-heading text-[28px] font-semibold text-ink'>
-                Insights are on the way.
+                Articles are on the way.
               </h2>
               <p className='mt-3 max-w-[420px] text-[14px] leading-[1.8] text-muted-foreground'>
                 New guidance on automation, security, power and connectivity will
@@ -90,7 +90,7 @@ export default function BlogPage() {
                       {sectionNumber((page - 1) * limit + index)}
                     </span>
                     <small className='mt-10 text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
-                      {post.category?.name ?? 'Insight'}
+                      {post.category?.name ?? 'Article'}
                     </small>
                     <h2 className='my-3.5 font-heading text-[23px] font-semibold leading-[1.25] text-ink'>
                       {post.title}
@@ -105,7 +105,7 @@ export default function BlogPage() {
                           : ''}
                       </span>
                       <b className='flex items-center gap-2 font-extrabold text-brand-dark'>
-                        Read insight
+                        Read article
                         <ArrowRight className='h-4 w-4' />
                       </b>
                     </div>

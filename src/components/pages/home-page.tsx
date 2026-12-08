@@ -332,7 +332,7 @@ export default function HomePage() {
                     {sectionNumber(index)}
                   </span>
                   <small className='mt-11 text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
-                    {post.category?.name ?? 'Insight'}
+                    {post.category?.name ?? 'Article'}
                   </small>
                   <h3 className='my-3.5 font-heading text-[23px] font-semibold leading-[1.25] text-ink'>
                     {post.title}
@@ -341,7 +341,7 @@ export default function HomePage() {
                     {post.excerpt}
                   </p>
                   <b className='mt-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-brand-dark'>
-                    Read insight
+                    Read article
                     <ArrowRight className='h-4 w-4' />
                   </b>
                 </Link>

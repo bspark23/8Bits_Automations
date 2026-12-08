@@ -438,7 +438,7 @@ export const SITE_CONTENT: SiteContent = {
   },
   blog: {
     section1: {
-      overline: 'Insights',
+      overline: 'Blog',
       title: 'Ideas for smarter, safer spaces.',
       body: 'Practical guidance on automation, security, power and connectivity — written for people making real decisions about their property.',
     },
@@ -555,7 +555,7 @@ export const SYSTEM_SETTINGS: SystemSettings = {
         { label: 'Networking & Starlink', href: '/services/networking' },
       ],
     },
-    { label: 'Insights', href: '/blog' },
+    { label: 'Blog', href: '/blog' },
     { label: 'Contact', href: '/contact' },
     { label: 'Get a quote', href: WHATSAPP_LINK, isButton: true },
   ],
@@ -575,7 +575,7 @@ export const SYSTEM_SETTINGS: SystemSettings = {
       links: [
         { label: 'About us', href: '/about' },
         { label: 'Our services', href: '/services' },
-        { label: 'Insights', href: '/blog' },
+        { label: 'Blog', href: '/blog' },
         { label: 'Contact', href: '/contact' },
       ],
     },
