@@ -2,6 +2,7 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import useSWR from 'swr';
 import { format } from 'date-fns';
@@ -13,7 +14,7 @@ import { SEED_POSTS } from '@/constants/blog-seed';
 import { useAppSelector } from '@/store/hooks';
 import PageHero from '@/components/shared/page-hero';
 import Reveal from '@/components/site/reveal';
-import { sectionNumber } from '@/lib/site-content';
+import { PLACEHOLDER_IMAGE, sectionNumber } from '@/lib/site-content';
 
 const shell =
   'mx-auto w-[min(1180px,calc(100%-48px))] 2xl:w-[min(1320px,calc(100%-80px))] min-[1920px]:w-[min(1480px,calc(100%-120px))]';
@@ -85,30 +86,43 @@ export default function BlogPage() {
                 <Reveal key={post.id} delay={(index % 3) * 0.08}>
                   <Link
                     href={`/blog/${encodeURIComponent(post.slug)}`}
-                    className='group flex h-full min-h-[340px] flex-col rounded-2xl border border-hairline bg-white p-7 transition-all duration-300 hover:-translate-y-1'
+                    className='group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-white transition-all duration-300 hover:-translate-y-1'
                   >
-                    <span className='font-heading text-[11px] font-semibold text-ink/35'>
-                      {sectionNumber((page - 1) * limit + index)}
-                    </span>
-                    <small className='mt-10 text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
-                      {post.category?.name ?? 'Article'}
-                    </small>
-                    <h2 className='my-3.5 font-heading text-[23px] font-semibold leading-[1.25] text-ink'>
-                      {post.title}
-                    </h2>
-                    <p className='mb-6 line-clamp-3 text-[13px] leading-[1.75] text-muted-foreground'>
-                      {post.excerpt}
-                    </p>
-                    <div className='mt-auto flex items-center justify-between gap-3 border-t border-hairline pt-4 text-[10px] uppercase tracking-[0.08em] text-muted-foreground'>
-                      <span>
-                        {post.publishedAt || post.createdAt
-                          ? format(new Date(post.publishedAt || post.createdAt), 'MMM d, yyyy')
-                          : ''}
-                      </span>
-                      <b className='flex items-center gap-2 font-extrabold text-brand-dark'>
-                        Read article
-                        <ArrowRight className='h-4 w-4' />
-                      </b>
+                    <div className='relative aspect-[16/10] overflow-hidden bg-ink'>
+                      <Image
+                        src={post.featuredMedia?.url || PLACEHOLDER_IMAGE}
+                        alt={post.featuredMedia?.alt || post.title}
+                        fill
+                        sizes='(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw'
+                        className='object-cover transition-transform duration-700 group-hover:scale-105'
+                      />
+                    </div>
+                    <div className='flex flex-1 flex-col p-7'>
+                      <div className='flex items-center justify-between gap-3'>
+                        <small className='text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
+                          {post.category?.name ?? 'Article'}
+                        </small>
+                        <span className='font-heading text-[11px] font-semibold text-ink/35'>
+                          {sectionNumber((page - 1) * limit + index)}
+                        </span>
+                      </div>
+                      <h2 className='mb-3 mt-3.5 line-clamp-3 font-heading text-[22px] font-semibold leading-[1.25] text-ink'>
+                        {post.title}
+                      </h2>
+                      <p className='mb-6 line-clamp-3 text-[13px] leading-[1.75] text-muted-foreground'>
+                        {post.excerpt}
+                      </p>
+                      <div className='mt-auto flex items-center justify-between gap-3 border-t border-hairline pt-4 text-[10px] uppercase tracking-[0.08em] text-muted-foreground'>
+                        <span>
+                          {post.publishedAt || post.createdAt
+                            ? format(new Date(post.publishedAt || post.createdAt), 'MMM d, yyyy')
+                            : ''}
+                        </span>
+                        <b className='flex items-center gap-2 font-extrabold text-brand-dark'>
+                          Read article
+                          <ArrowRight className='h-4 w-4' />
+                        </b>
+                      </div>
                     </div>
                   </Link>
                 </Reveal>

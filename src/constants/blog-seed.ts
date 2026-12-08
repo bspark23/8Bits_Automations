@@ -60,10 +60,10 @@ export const SEED_POSTS: Post[] = [
       'The best automation disappears into daily life. Here is how we design around people, routines and real needs instead of stacking devices.',
     category: { ...SEED_CATEGORY, name: 'Smart living', slug: 'smart-living' },
     featuredMedia: {
-      url: 'https://images.unsplash.com/photo-1558002038-1055907df827?auto=format&fit=crop&w=1600&q=80',
-      alt: 'Smart home lighting and controls',
-      width: 1600,
-      height: 900,
+      url: '/images/blog/smart-living.png',
+      alt: 'Couple adjusting warm smart lighting in a modern living room',
+      width: 1536,
+      height: 1024,
       type: 'image',
     },
     content: `<p>Automation only earns its place when it removes friction. A switch that still works when the app is down. Lights that follow a routine instead of a manual. Curtains that open with the morning without anyone reaching for a remote.</p>
@@ -86,10 +86,10 @@ export const SEED_POSTS: Post[] = [
       'Power cuts and weak connectivity should not create blind spots. Solar-backed cameras and resilient networks change the equation.',
     category: { ...SEED_CATEGORY, name: 'Security', slug: 'security' },
     featuredMedia: {
-      url: 'https://images.unsplash.com/photo-1557597774-9d273605dfa9?auto=format&fit=crop&w=1600&q=80',
-      alt: 'Security camera overlooking a property',
-      width: 1600,
-      height: 900,
+      url: '/images/blog/surveillance.png',
+      alt: 'Technician adjusting a CCTV camera on a modern duplex',
+      width: 1536,
+      height: 1024,
       type: 'image',
     },
     content: `<p>A camera is only useful if it is recording when something happens. In many installations the weakest link is not the lens — it is power and connectivity.</p>
@@ -112,10 +112,10 @@ export const SEED_POSTS: Post[] = [
       'From proper cable planning to Starlink alignment, reliable connectivity is the foundation every connected device depends on.',
     category: { ...SEED_CATEGORY, name: 'Connectivity', slug: 'connectivity' },
     featuredMedia: {
-      url: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?auto=format&fit=crop&w=1600&q=80',
-      alt: 'Structured network cabling and equipment',
-      width: 1600,
-      height: 900,
+      url: '/images/blog/networking.png',
+      alt: 'Network engineer terminating cables in a server rack',
+      width: 1536,
+      height: 1024,
       type: 'image',
     },
     content: `<p>Cameras, locks, speakers, TVs and solar monitoring all share one dependency: the network. When it is an afterthought, every device feels unreliable.</p>

@@ -3,6 +3,7 @@
 import useSWR from 'swr';
 import Image from 'next/image';
 import Link from 'next/link';
+import { format } from 'date-fns';
 import { ArrowRight, Check } from 'lucide-react';
 
 import type { PostPaginatedResult } from '@/models/post';
@@ -28,6 +29,13 @@ const eyebrow =
 const heading =
   'font-heading text-[clamp(36px,4.5vw,60px)] font-semibold leading-[1.08] tracking-[-0.045em] text-ink';
 
+const PROCESS_IMAGES = [
+  '/images/process/inspect.png',
+  '/images/process/design.png',
+  '/images/process/install.png',
+  '/images/process/handover.png',
+];
+
 export default function HomePage() {
   const { siteContent } = useAppSelector((s) => s.content.content);
   const home = siteContent?.home;
@@ -46,7 +54,9 @@ export default function HomePage() {
     '/post',
     { page: 1, limit: 3 },
   ]);
-  const posts = latestPosts?.posts?.length ? latestPosts.posts : SEED_POSTS;
+  const posts = (
+    latestPosts?.posts?.length ? latestPosts.posts : SEED_POSTS
+  ).slice(0, 3);
 
   const heroItems = hero?.items ?? [];
   const heroSlides: HeroSlide[] = heroItems
@@ -229,6 +239,15 @@ export default function HomePage() {
             <Reveal className='grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-0'>
               {process.items.map((step, index) => (
                 <div key={`${step.title}-${index}`} className='lg:pr-9'>
+                  <div className='relative mb-7 aspect-[4/3] overflow-hidden rounded-2xl bg-ink'>
+                    <Image
+                      src={step.image ?? PROCESS_IMAGES[index % PROCESS_IMAGES.length]}
+                      alt={step.title}
+                      fill
+                      sizes='(min-width: 1024px) 22vw, (min-width: 640px) 50vw, 100vw'
+                      className='object-cover'
+                    />
+                  </div>
                   <b className='font-heading text-[13px] font-semibold text-brand-dark'>
                     {step.subtitle ?? sectionNumber(index)}
                   </b>
@@ -338,24 +357,44 @@ export default function HomePage() {
               <Reveal key={post.id} delay={index * 0.08}>
                 <Link
                   href={`/blog/${encodeURIComponent(post.slug)}`}
-                  className='group flex h-full min-h-[365px] flex-col rounded-2xl border border-hairline bg-white p-7 transition-all duration-300 hover:-translate-y-1'
+                  className='group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-white transition-all duration-300 hover:-translate-y-1'
                 >
-                  <span className='font-heading text-[11px] font-semibold text-ink/35'>
-                    {sectionNumber(index)}
-                  </span>
-                  <small className='mt-11 text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
-                    {post.category?.name ?? 'Article'}
-                  </small>
-                  <h3 className='my-3.5 font-heading text-[23px] font-semibold leading-[1.25] text-ink'>
-                    {post.title}
-                  </h3>
-                  <p className='mb-6 line-clamp-3 text-[13px] leading-[1.75] text-muted-foreground'>
-                    {post.excerpt}
-                  </p>
-                  <b className='mt-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-brand-dark'>
-                    Read article
-                    <ArrowRight className='h-4 w-4' />
-                  </b>
+                  <div className='relative aspect-[16/10] overflow-hidden bg-ink'>
+                    <Image
+                      src={post.featuredMedia?.url || PLACEHOLDER_IMAGE}
+                      alt={post.featuredMedia?.alt || post.title}
+                      fill
+                      sizes='(min-width: 768px) 33vw, 100vw'
+                      className='object-cover transition-transform duration-700 group-hover:scale-105'
+                    />
+                  </div>
+                  <div className='flex flex-1 flex-col p-7'>
+                    <div className='flex items-center justify-between gap-3'>
+                      <small className='text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
+                        {post.category?.name ?? 'Article'}
+                      </small>
+                      <span className='font-heading text-[11px] font-semibold text-ink/35'>
+                        {sectionNumber(index)}
+                      </span>
+                    </div>
+                    <h3 className='mb-3 mt-3.5 line-clamp-2 font-heading text-[22px] font-semibold leading-[1.25] text-ink'>
+                      {post.title}
+                    </h3>
+                    <p className='mb-6 line-clamp-2 text-[13px] leading-[1.75] text-muted-foreground'>
+                      {post.excerpt}
+                    </p>
+                    <div className='mt-auto flex items-center justify-between gap-3 border-t border-hairline pt-4 text-[10px] uppercase tracking-[0.08em] text-muted-foreground'>
+                      <span>
+                        {post.publishedAt || post.createdAt
+                          ? format(new Date(post.publishedAt || post.createdAt), 'MMM d, yyyy')
+                          : ''}
+                      </span>
+                      <b className='flex items-center gap-2 font-extrabold text-brand-dark'>
+                        Read article
+                        <ArrowRight className='h-4 w-4' />
+                      </b>
+                    </div>
+                  </div>
                 </Link>
               </Reveal>
             ))}

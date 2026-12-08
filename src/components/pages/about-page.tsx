@@ -5,6 +5,7 @@ import Image from 'next/image';
 
 import { useAppSelector } from '@/store/hooks';
 import PageHero from '@/components/shared/page-hero';
+import AboutEight from '@/components/site/about-eight';
 import { ActionLink } from '@/components/site/action-link';
 import Reveal from '@/components/site/reveal';
 import { buttonStyles, sectionNumber } from '@/lib/site-content';
@@ -52,13 +53,11 @@ export default function AboutPage() {
 
       {story ? (
         <section className='py-16 md:py-[110px]'>
-          <div className={cn(shell, 'grid gap-12 md:grid-cols-[0.75fr_1.6fr] md:gap-20 lg:gap-[100px]')}>
-            <div className='pt-2 md:pt-20'>
-              <span className='block font-heading text-[160px] font-semibold leading-[0.8] text-brand md:text-[220px]'>
-                8
-              </span>
+          <div className={cn(shell, 'grid items-start gap-12 md:grid-cols-2 md:gap-14 lg:gap-20')}>
+            <div className='pt-2 md:pt-10'>
+              <AboutEight />
               {story.items?.[0] ? (
-                <p className='mt-8 border-t border-hairline pt-4 font-heading text-[15px] font-semibold uppercase leading-[1.6] text-ink'>
+                <p className='mt-8 max-w-[420px] border-t border-hairline pt-4 font-heading text-[15px] font-semibold uppercase leading-[1.6] text-ink'>
                   {story.items[0].title}
                   {story.items[0].body ? (
                     <span className='mt-1 block font-sans text-[11px] font-bold normal-case tracking-normal text-muted-foreground'>
@@ -69,7 +68,7 @@ export default function AboutPage() {
               ) : null}
             </div>
 
-            <Reveal delay={0.1}>
+            <Reveal delay={0.1} className='md:pt-10'>
               {story.overline ? <span className={eyebrow}>{story.overline}</span> : null}
               <h2 className={cn(heading, 'text-ink')}>{story.title}</h2>
               <p className='mt-6 text-base leading-[1.9] text-muted-foreground'>{story.body}</p>

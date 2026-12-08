@@ -240,24 +240,37 @@ export default function BlogDetailsPage({ post }: { post: Post }) {
                 <Reveal key={item.id} delay={index * 0.08}>
                   <Link
                     href={`/blog/${encodeURIComponent(item.slug)}`}
-                    className='group flex h-full min-h-[280px] flex-col rounded-2xl border border-hairline bg-white p-7 transition-all duration-300 hover:-translate-y-1'
+                    className='group flex h-full flex-col overflow-hidden rounded-2xl border border-hairline bg-white transition-all duration-300 hover:-translate-y-1'
                   >
-                    <span className='font-heading text-[11px] font-semibold text-ink/35'>
-                      {sectionNumber(index)}
-                    </span>
-                    <small className='mt-8 text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
-                      {item.category?.name ?? 'Article'}
-                    </small>
-                    <h3 className='my-3 font-heading text-[21px] font-semibold leading-[1.25] text-ink'>
-                      {item.title}
-                    </h3>
-                    <p className='mb-5 line-clamp-3 text-[13px] leading-[1.75] text-muted-foreground'>
-                      {item.excerpt}
-                    </p>
-                    <b className='mt-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-brand-dark'>
-                      Read article
-                      <ArrowRight className='h-4 w-4' />
-                    </b>
+                    <div className='relative aspect-[16/9] overflow-hidden bg-ink'>
+                      <Image
+                        src={item.featuredMedia?.url || PLACEHOLDER_IMAGE}
+                        alt={item.featuredMedia?.alt || item.title}
+                        fill
+                        sizes='(min-width: 768px) 33vw, 100vw'
+                        className='object-cover transition-transform duration-700 group-hover:scale-105'
+                      />
+                    </div>
+                    <div className='flex flex-1 flex-col p-7'>
+                      <div className='flex items-center justify-between gap-3'>
+                        <small className='text-[10px] font-extrabold uppercase tracking-[0.15em] text-brand-dark'>
+                          {item.category?.name ?? 'Article'}
+                        </small>
+                        <span className='font-heading text-[11px] font-semibold text-ink/35'>
+                          {sectionNumber(index)}
+                        </span>
+                      </div>
+                      <h3 className='mb-3 mt-3 line-clamp-2 font-heading text-[21px] font-semibold leading-[1.25] text-ink'>
+                        {item.title}
+                      </h3>
+                      <p className='mb-5 line-clamp-3 text-[13px] leading-[1.75] text-muted-foreground'>
+                        {item.excerpt}
+                      </p>
+                      <b className='mt-auto flex items-center gap-2 text-[11px] uppercase tracking-[0.08em] text-brand-dark'>
+                        Read article
+                        <ArrowRight className='h-4 w-4' />
+                      </b>
+                    </div>
                   </Link>
                 </Reveal>
               ))}
